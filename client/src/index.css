@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  
+  --font-sans: 'Montserrat', sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  /* Dark Neon Theme */
+  --background: 260 50% 10%; /* Deep purple/black */
+  --foreground: 280 10% 95%;
+  
+  --card: 260 40% 15%;
+  --card-foreground: 280 10% 95%;
+  
+  --popover: 260 40% 15%;
+  --popover-foreground: 280 10% 95%;
+  
+  --primary: 320 100% 50%; /* Neon Pink */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 180 100% 50%; /* Neon Cyan */
+  --secondary-foreground: 260 50% 10%;
+  
+  --muted: 260 30% 25%;
+  --muted-foreground: 260 10% 70%;
+  
+  --accent: 45 100% 50%; /* Neon Gold */
+  --accent-foreground: 260 50% 10%;
+  
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 260 30% 30%;
+  --input: 260 30% 30%;
+  --ring: 320 100% 50%;
+  
+  --radius: 0.75rem;
+}
+
+body {
+  @apply bg-background text-foreground font-sans overflow-hidden;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Glow effects */
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.box-glow {
+  box-shadow: 0 0 15px var(--color-primary), inset 0 0 15px var(--color-primary);
+}
+
+.box-glow-accent {
+  box-shadow: 0 0 15px var(--color-accent), inset 0 0 15px var(--color-accent);
+}
+
+/* Slot Reel Animation classes */
+.reel-container {
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
